@@ -3,6 +3,8 @@
 	"bootstrapped": true,
 	"in_process_packages":
 	[
+		"Package Control",
+		"TypeScript",
 	],
 	"installed_packages":
 	[
@@ -13,9 +15,11 @@
 		"DotENV",
 		"Git",
 		"GraphQL",
+		"HTML-CSS-JS Prettify",
 		"INI",
 		"Laravel Blade Highlighter",
 		"MarkdownPreview",
+		"Mustache",
 		"nginx",
 		"Package Control",
 		"Postgres PL pgSQL",
