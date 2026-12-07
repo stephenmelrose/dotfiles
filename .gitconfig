@@ -50,3 +50,9 @@
     gpgsign = true
 [gpg]
     program = /opt/homebrew/bin/gpg
+
+# Work identity. The included file is deliberately NOT in this repo — this
+# repo is public, and work name/email/signing key do not belong in it.
+# Create ~/.gitconfig-work locally; git ignores the include if it is missing.
+[includeIf "gitdir:~/work/"]
+	path = ~/.gitconfig-work

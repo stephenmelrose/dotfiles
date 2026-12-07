@@ -26,9 +26,21 @@ It is safe to re-run.
 
 ## Machine-local settings
 
-Anything machine-specific — PATHs, work aliases, API tokens — goes in
-`~/.localrc`, which is sourced at the end of `.bashrc` and is **not** in this
-repo. Keep it `chmod 600`.
+This repo is public, so nothing machine- or employer-specific lives in it.
+
+| File | Purpose |
+|---|---|
+| `~/.localrc` | PATHs, work aliases, API tokens. Sourced at the end of `.bashrc`. Keep it `chmod 600`. |
+| `~/.gitconfig-work` | Work `user.name` / `user.email` / `user.signingkey`. Pulled in by the `includeIf "gitdir:~/work/"` rule in `.gitconfig`, so repos under `~/work` get the work identity and everything else gets the personal one. Git ignores the include if the file is absent. |
+
+`~/.gitconfig-work` looks like:
+
+```ini
+[user]
+	name = ...
+	email = ...
+	signingkey = ...
+```
 
 ## Recommended extras
 
