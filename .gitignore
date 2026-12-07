@@ -1,0 +1,37 @@
+# Global git excludes — symlinked to ~/.gitignore and referenced by
+# core.excludesfile in .gitconfig. Scope: OS, editor and local-tooling cruft
+# that should never be committed to *any* repo. Project-specific ignores
+# belong in that project's own .gitignore.
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+Icon?
+
+# Windows / Linux
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*~
+.fuse_hidden*
+.nfs*
+
+# Editors & IDEs
+*.swp
+*.swo
+*.sublime-workspace
+.idea/
+.vscode/
+.netrwhist
+tags
+
+# Local tooling
+.direnv/
+.envrc.local
+.python-version
+.tool-versions.local

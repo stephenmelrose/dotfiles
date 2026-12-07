@@ -1,0 +1,46 @@
+# ~/.inputrc — readline configuration for bash (and anything else using
+# readline: psql, python, irb, ...).
+
+$include /etc/inputrc
+
+# Completion ---------------------------------------------------------------
+set completion-ignore-case on
+set completion-map-case on          # treat - and _ as equivalent
+set show-all-if-ambiguous on        # list matches on the first TAB, not the second
+set show-all-if-unmodified on
+set completion-query-items 200
+set page-completions off
+set mark-symlinked-directories on
+set visible-stats on                # append a type indicator to completions
+set colored-stats on
+set colored-completion-prefix on
+set skip-completed-text on
+
+# Behaviour ----------------------------------------------------------------
+set bell-style none
+set expand-tilde off
+set echo-control-characters off
+set enable-bracketed-paste on       # multi-line pastes don't auto-execute
+
+# Keys ---------------------------------------------------------------------
+$if mode=emacs
+    # Up/Down search history for what has already been typed, rather than
+    # stepping blindly through every past command.
+    "\e[A": history-search-backward
+    "\e[B": history-search-forward
+    "\eOA": history-search-backward
+    "\eOB": history-search-forward
+
+    # Home / End
+    "\e[1~": beginning-of-line
+    "\e[4~": end-of-line
+    "\e[H": beginning-of-line
+    "\e[F": end-of-line
+
+    # Ctrl-Left / Ctrl-Right move by word
+    "\e[1;5C": forward-word
+    "\e[1;5D": backward-word
+
+    # Delete
+    "\e[3~": delete-char
+$endif

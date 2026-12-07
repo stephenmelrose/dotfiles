@@ -7,18 +7,46 @@
     rh = !git reset @{u} --hard
 [color]
     ui = auto
+[column]
+    ui = auto
 [core]
     autocrlf = input
     editor = vim
     excludesfile = ~/.gitignore
+[init]
+    defaultBranch = main
 [push]
     default = current
     autoSetupRemote = true
+[pull]
+    # Refuse to silently create a merge commit when the branch has diverged;
+    # say so instead and let me pick rebase or merge.
+    ff = only
+[fetch]
+    prune = true
+    pruneTags = true
+[rebase]
+    autosquash = true
+    autostash = true
+    updateRefs = true
+[rerere]
+    # Remember how conflicts were resolved and replay them on the next rebase.
+    enabled = true
+    autoupdate = true
+[merge]
+    # zdiff3 shows the common ancestor alongside both sides of a conflict.
+    conflictstyle = zdiff3
+[diff]
+    algorithm = histogram
+    colorMoved = zebra
+    mnemonicPrefix = true
+[branch]
+    sort = -committerdate
+[tag]
+    sort = version:refname
+[help]
+    autocorrect = prompt
 [commit]
     gpgsign = true
 [gpg]
     program = /opt/homebrew/bin/gpg
-[init]
-    defaultBranch = main
-[pull]
-    default = current
