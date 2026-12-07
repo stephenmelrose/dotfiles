@@ -186,8 +186,20 @@ else
     }
 fi
 
+# ---------------------------------------------------------------------------
+# AWS profile
+# ---------------------------------------------------------------------------
+# Show the active AWS_PROFILE in the prompt, so it is obvious which account a
+# command is about to hit.
+function awsProfile {
+    if [ -n "${AWS_PROFILE}" ]; then
+        echo " [${AWS_PROFILE}]"
+    fi
+}
+
 # PS1
-export PS1="${host}\u${path} \w\[\e[1;0;33m\]\$(gitPrompt)$(clr) \$ "
+#   user  cwd  (git branch)  [aws profile]  $
+export PS1="${host}\u${path} \w\[\e[1;0;33m\]\$(gitPrompt)\[\e[1;0;91m\]\$(awsProfile)$(clr) \$ "
 
 # ---------------------------------------------------------------------------
 # Local settings (not in version control)
